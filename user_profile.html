@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Rental System</title>
+    <link rel="stylesheet" href="user_profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="user-layout">
+        <!-- SIDEBAR -->
+        <aside class="user-sidebar">
+            <div class="sidebar-content">
+                <h2 class="logo">RentalSystem</h2>
+                <nav>
+                    <ul>
+                        <li><a href="user_dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="user_payments.html"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                        <li><a href="user_profile.html" class="active"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li><a href="user_login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="user-main-content">
+            <!-- TOPBAR -->
+            <header class="user-topbar">
+                <div class="topbar-content">
+                    <h1>My Profile</h1>
+                    <p>Update your personal information and manage your account settings</p>
+                </div>
+            </header>
+
+            <!-- PROFILE INFO SECTION -->
+            <section class="profile-container">
+                <!-- LEFT COLUMN: Avatar & Personal Info -->
+                <div class="profile-left">
+                    <div class="profile-card profile-summary">
+                        <div class="avatar-section">
+                            <div class="avatar">
+                                <img src="images/avatar-placeholder.jpg" alt="Profile Picture" id="profileImage">
+                                <div class="avatar-overlay">
+                                    <button class="edit-avatar-btn" id="changeAvatarBtn">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h2 id="userName">[Tenant Name]</h2>
+                            <p id="userAddress">[House Number]</p>
+                            <div class="status-badge" id="tenantStatus">
+                                <span>Tenant Status: [Tenant Status]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card contact-info-card">
+                        <h3><i class="fas fa-address-card"></i> Contact Information</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <span class="contact-label">Email</span>
+                                    <span id="userEmail">[Tenant Email]</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <span class="contact-label">Phone</span>
+                                    <span id="userPhone">[Tenant Phone]</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <span class="contact-label">Member Since</span>
+                                    <span id="memberSince">[Join Date]</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Update Form -->
+                <div class="profile-right">
+                    <div class="profile-card update-form-card">
+                        <div class="form-header">
+                            <h3><i class="fas fa-edit"></i> Update Profile</h3>
+                            <p class="form-subtitle">Make changes to your profile information</p>
+                        </div>
+
+                        <form id="profileUpdateForm">
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i> Full Name
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                                <div class="form-hint">Your legal name as it appears on your lease agreement</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                                <div class="form-hint">This email will be used for all communications</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                                <div class="form-hint">Include country code if applicable</div>
+                            </div>
+
+                            <div class="password-section">
+                                <h4><i class="fas fa-lock"></i> Change Password</h4>
+                              
+                                
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <div class="password-input-group">
+                                        <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password">
+                                        <button type="button" class="toggle-password" data-target="currentPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <div class="password-input-group">
+                                        <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
+                                        <button type="button" class="toggle-password" data-target="newPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength" id="passwordStrength"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <div class="password-input-group">
+                                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password">
+                                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-match" id="passwordMatch"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTIFICATIONS SECTION -->
+            <section class="notifications-section">
+                <div class="notification-card notification-info">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Keep Your Information Updated</h4>
+                        <p>Ensure your contact details are current to receive important rent reminders, maintenance updates, and lease renewal notices.</p>
+                    </div>
+                </div>
+
+                <div class="notification-card notification-success">
+                    <div class="notification-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Secure Your Account</h4>
+                        <p>Regularly update your password and enable two-factor authentication for enhanced account security.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="user-footer">
+                <p>© 2026 Rental System. All rights reserved. | <a href="privacy_policy.html">Privacy Policy</a> | <a href="terms_of_service.html">Terms of Service</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- MODAL FOR AVATAR UPLOAD -->
+    <div class="modal" id="avatarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Profile Picture</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-options">
+                    <div class="avatar-option" id="uploadOption">
+                        <i class="fas fa-upload"></i>
+                        <h4>Upload Photo</h4>
+                        <p>Upload a new profile picture from your device</p>
+                    </div>
+                    <div class="avatar-option" id="removeOption">
+                        <i class="fas fa-trash-alt"></i>
+                        <h4>Remove Photo</h4>
+                        <p>Use default profile picture</p>
+                    </div>
+                </div>
+                <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <script src="user_profile.js"></script>
+</body>
+</html>

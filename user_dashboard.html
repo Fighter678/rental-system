@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenant Dashboard | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="user_dashboard.css">
+</head>
+<body>
+
+<div class="user-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="user-sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="user_dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="user_payments.html">My Payments</a></li>
+                <li><a href="user_profile.html">Profile</a></li>
+                <li><a href="user_login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="user-main-content">
+
+        <!-- TOPBAR -->
+        <header class="user-topbar">
+            <h1>Welcome, Tenant Name]</h1>
+            <p>Keep track of your rent and payments easily!</p>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="user-summary-cards">
+
+            <div class="card">
+                <h3>House / Room</h3>
+                <p>[House Number]</p>
+            </div>
+
+            <div class="card green">
+                <h3>Monthly Rent</h3>
+                <p>$[Amount]</p>
+            </div>
+
+            <div class="card orange">
+                <h3>Next Payment Due</h3>
+                <p>[Due Date]</p>
+            </div>
+
+            <div class="card red">
+                <h3>Pending Payments</h3>
+                <p>[Pending Amount]</p>
+            </div>
+
+        </section>
+
+        <!-- PAYMENT HISTORY -->
+        <section class="user-table-section">
+            <h2>Payment History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Backend will load real data -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- REMINDERS / MOTIVATION -->
+        <section class="user-reminders">
+            <div class="alert alert-info">
+                📌 Remember: Paying on time keeps your account in good standing and avoids late fees.
+            </div>
+            <div class="alert alert-success">
+                🎉 Tip: Set a monthly reminder to manage your rent easily!
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

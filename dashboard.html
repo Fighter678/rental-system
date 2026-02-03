@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Rental System</h2>
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="add_tenant.html">Add Tenant</a></li>
+                <li><a href="payment.html">Record Payment</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Admin Dashboard</h1>
+        </header>
+
+        <!-- Summary Section (Empty until backend connected) -->
+        <section class="summary">
+            <div class="card">
+                <h3>Total Tenants</h3>
+                <p>--</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Payments</h3>
+                <p>--</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Payments</h3>
+                <p>--</p>
+            </div>
+        </section>
+
+        <!-- Recent Activity Table -->
+        <section class="table-section">
+            <h2>Recent Payments</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant Name</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Data will come from database later -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

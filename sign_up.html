@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="user.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="login-card">
+            <h1 class="system-title">Create Your Account</h1>
+            <p class="subtitle">Join our rental system and manage your payments easily</p>
+
+            <form action="#" method="POST">
+
+                <!-- Full Name -->
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="input-group">
+                    <label><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <!-- Username -->
+                <div class="input-group">
+                    <label><i class="fas fa-user-circle"></i> Username</label>
+                    <input type="text" name="username" placeholder="Choose a username" required>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" class="login-btn">Sign Up</button>
+
+            </form>
+
+            <!-- Already have account -->
+            <div class="signup-link">
+                <p>Already have an account? 
+                    <a href="user_login.html">Login here</a>
+                </p>
+            </div>
+
+            <p class="footer-text">
+                © 2026 Digital Rental System
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

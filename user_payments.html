@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Payments | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="user_dashboard.css">
+</head>
+<body>
+
+<div class="user-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="user-sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="user_dashboard.html">Dashboard</a></li>
+                <li><a href="user_payments.html" class="active">My Payments</a></li>
+                <li><a href="user_profile.html">Profile</a></li>
+                <li><a href="user_login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="user-main-content">
+
+        <!-- TOPBAR -->
+        <header class="user-topbar">
+            <h1>My Payments</h1>
+            <p>Track your rent payments and status. All data will come from your account.</p>
+        </header>
+
+        <!-- PAYMENTS TABLE -->
+        <section class="user-table-section">
+
+            <h2>Payment History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Method</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data will load dynamically from database -->
+                    <!-- Example: -->
+                    <!--
+                    <tr>
+                        <td>March 2026</td>
+                        <td>500</td>
+                        <td>2026-03-02</td>
+                        <td class="status-paid">Paid</td>
+                        <td>Bank Transfer</td>
+                        <td><button class="btn btn-secondary" disabled>Paid</button></td>
+                    </tr>
+                    -->
+                </tbody>
+            </table>
+
+            <!-- TOTAL PAYMENTS -->
+            <div id="payment-summary" style="margin-top:15px;">
+                <strong>Total Paid: </strong> <span id="total-paid">0</span><br>
+                <strong>Total Pending: </strong> <span id="total-pending">0</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

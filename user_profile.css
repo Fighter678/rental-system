@@ -1,0 +1,429 @@
+/* ==========================
+GENERAL RESET
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+/* ==========================
+LAYOUT
+========================== */
+.user-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================
+SIDEBAR
+========================== */
+.user-sidebar {
+    width: 250px;
+    background-color: #1cc88a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-sidebar .logo {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.user-sidebar nav ul {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.user-sidebar nav ul li {
+    margin-bottom: 5px;
+}
+
+.user-sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.user-sidebar nav ul li a i {
+    margin-right: 10px;
+}
+
+.user-sidebar nav ul li a.active,
+.user-sidebar nav ul li a:hover {
+    background-color: #17a673;
+}
+
+.user-sidebar .logout-btn {
+    margin-top: auto;
+}
+
+/* ==========================
+MAIN CONTENT
+========================== */
+.user-main-content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* ==========================
+TOPBAR
+========================== */
+.user-topbar {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.user-topbar h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.user-topbar p {
+    color: #666;
+}
+
+/* ==========================
+PROFILE SECTION
+========================== */
+.profile-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* LEFT COLUMN */
+.profile-left {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* RIGHT COLUMN */
+.profile-right {
+    flex: 2;
+    min-width: 320px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.profile-card h2, .profile-card h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* AVATAR */
+.avatar-section {
+    text-align: center;
+}
+
+.avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1cc88a;
+    margin-bottom: 10px;
+}
+
+.avatar-overlay {
+    position: relative;
+    margin-top: -35px;
+    text-align: center;
+}
+
+.edit-avatar-btn {
+    background: #1cc88a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* CONTACT INFO */
+.contact-info-card .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-item i {
+    font-size: 20px;
+    color: #1cc88a;
+}
+
+.contact-label {
+    font-weight: bold;
+    display: block;
+}
+
+.contact-item span:last-child {
+    color: #555;
+}
+
+/* ==========================
+UPDATE FORM
+========================== */
+.update-form-card .form-header {
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #1cc88a;
+    box-shadow: 0 0 5px rgba(28,200,138,0.3);
+}
+
+.form-hint {
+    font-size: 12px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* PASSWORD INPUTS */
+.password-input-group {
+    display: flex;
+}
+
+.password-input-group input {
+    flex: 1;
+    margin-right: 5px;
+}
+
+.toggle-password {
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+/* FORM BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #1cc88a;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #17a673;
+}
+
+.btn-secondary {
+    background-color: #ccc;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #bbb;
+}
+
+/* ==========================
+NOTIFICATIONS
+========================== */
+.notifications-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.notification-icon {
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+.notification-info {
+    border-left: 4px solid #17a673;
+}
+
+.notification-success {
+    border-left: 4px solid #1cc88a;
+}
+
+/* FOOTER */
+.user-footer {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.user-footer a {
+    color: #1cc88a;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.user-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================
+MODAL
+========================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-close {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.avatar-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.avatar-option {
+    text-align: center;
+    cursor: pointer;
+}
+
+.avatar-option i {
+    font-size: 40px;
+    color: #1cc88a;
+    margin-bottom: 10px;
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+@media (max-width: 992px) {
+    .user-layout {
+        flex-direction: column;
+    }
+
+    .user-sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .profile-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .user-topbar h1 {
+        font-size: 22px;
+    }
+
+    .user-topbar p {
+        font-size: 14px;
+    }
+
+    .profile-card {
+        padding: 15px;
+    }
+
+    .form-group input {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .avatar img {
+        width: 100px;
+        height: 100px;
+    }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Reports | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="add_tenant.html">Add Tenant</a></li>
+                <li><a href="payment.html">Record Payment</a></li>
+                <li><a href="reports.html" class="active">Reports</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Payment Reports</h1>
+        </header>
+
+        <!-- FILTER SECTION -->
+        <section class="form-section">
+
+            <form action="#" method="GET">
+
+                <div class="form-group">
+                    <label>Select Tenant</label>
+                    <select name="tenant_id">
+                        <option value="">All Tenants</option>
+                        <!-- Tenants will load from database -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Month</label>
+                    <input type="month" name="payment_month">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="">All Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Partial">Partial</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- REPORT TABLE -->
+        <section class="table-section">
+
+            <h2>Report Results</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant Name</th>
+                        <th>House No</th>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Data will come from database -->
+                </tbody>
+
+            </table>
+
+            <!-- TOTAL SECTION -->
+            <div
