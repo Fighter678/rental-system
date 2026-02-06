@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Payment | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="add_tenant.html">Add Tenant</a></li>
+                <li><a href="payment.html" class="active">Record Payment</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Record Rent Payment</h1>
+        </header>
+
+        <section class="form-section">
+
+            <form action="#" method="POST">
+
+                <!-- Payment Type Selection -->
+                <div class="form-group">
+                    <label><strong>Payment Recording Type</strong></label>
+                    <div style="margin: 10px 0;">
+                        <label style="display: flex; align-items: center; margin: 8px 0; cursor: pointer;">
+                            <input type="radio" name="payment_type" value="single" checked id="payment_single" style="margin-right: 8px;">
+                            <span>💳 Record Payment for Specific Tenant</span>
+                        </label>
+                        <label style="display: flex; align-items: center; margin: 8px 0; cursor: pointer;">
+                            <input type="radio" name="payment_type" value="bulk" id="payment_bulk" style="margin-right: 8px;">
+                            <span>📊 View All Tenant Payments (Read-Only)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Single Payment Form (shown by default) -->
+                <div id="single_payment_form">
+
+                    <!-- Select Tenant -->
+                    <div class="form-group">
+                        <label for="tenant_id"><strong>Select Tenant by Name</strong></label>
+                        <select id="tenant_id" name="tenant_id" required>
+                            <option value="">-- Choose a Tenant --</option>
+                            <!-- Tenants will be loaded from database -->
+                        </select>
+                    </div>
+
+                    <!-- Payment Amount -->
+                    <div class="form-group">
+                        <label for="amount">Payment Amount</label>
+                        <input type="number" id="amount" name="amount" step="0.01" required>
+                    </div>
+
+                    <!-- Payment Date -->
+                    <div class="form-group">
+                        <label for="payment_date">Payment Date</label>
+                        <input type="date" id="payment_date" name="payment_date" required>
+                    </div>
+
+                    <!-- Payment Month -->
+                    <div class="form-group">
+                        <label for="payment_month">Payment Month</label>
+                        <input type="month" id="payment_month" name="payment_month" required>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="form-group">
+                        <label for="payment_method">Payment Method</label>
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="">-- Select Method --</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Mobile Money">Mobile Money</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                    </div>
+
+                    <!-- Payment Status -->
+                    <div class="form-group">
+                        <label for="status">Payment Status</label>
+                        <select id="status" name="status" required>
+                            <option value="">-- Select Status --</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Partial">Partial</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="form-group">
+                        <label for="note">Additional Note (Optional)</label>
+                        <textarea id="note" name="note" rows="3"></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" id="submit_btn" class="btn btn-primary">
+                        💾 Save Payment
+                    </button>
+
+                </div>
+
+                <!-- Bulk View (hidden by default) -->
+                <div id="bulk_view_form" style="display: none;">
+                    <div class="form-group">
+                        <label>Filter Payments</label>
+                    </div>
+
+                    <!-- Tenant Filter for Bulk View -->
+                    <div class="form-group">
+                        <label for="bulk_tenant_id">Tenant Name (Optional)</label>
+                        <select id="bulk_tenant_id" name="bulk_tenant_id">
+                            <option value="">-- All Tenants --</option>
+                            <!-- Tenants will be loaded -->
+                        </select>
+                    </div>
+
+                    <!-- Month Filter -->
+                    <div class="form-group">
+                        <label for="bulk_month">Month (Optional)</label>
+                        <input type="month" id="bulk_month" name="bulk_month">
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="form-group">
+                        <label for="bulk_status">Payment Status (Optional)</label>
+                        <select id="bulk_status" name="bulk_status">
+                            <option value="">-- All Status --</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Partial">Partial</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="view_btn" onclick="viewPayments()" class="btn btn-primary">
+                        📋 View Payments
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="backend/api.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const paymentSingleRadio = document.getElementById("payment_single");
+    const paymentBulkRadio = document.getElementById("payment_bulk");
+    const singlePaymentForm = document.getElementById("single_payment_form");
+    const bulkViewForm = document.getElementById("bulk_view_form");
+    const tenantSelect = document.getElementById("tenant_id");
+    const bulkTenantSelect = document.getElementById("bulk_tenant_id");
+    const form = document.querySelector("form");
+    
+    // Load tenants on page load
+    async function loadTenants() {
+        try {
+            console.log("Loading tenants for payment form...");
+            const response = await api.getTenants();
+            
+            if (response.success && response.data.tenants) {
+                console.log("Tenants loaded:", response.data.tenants);
+                
+                // Clear existing options
+                tenantSelect.innerHTML = '<option value="">-- Choose a Tenant --</option>';
+                bulkTenantSelect.innerHTML = '<option value="">-- All Tenants --</option>';
+                
+                // Populate both dropdowns
+                response.data.tenants.forEach(tenant => {
+                    // For single payment form
+                    const option1 = document.createElement("option");
+                    option1.value = tenant.id;
+                    option1.textContent = tenant.full_name + " - " + tenant.email;
+                    tenantSelect.appendChild(option1);
+                    
+                    // For bulk view form
+                    const option2 = document.createElement("option");
+                    option2.value = tenant.id;
+                    option2.textContent = tenant.full_name + " - " + tenant.email;
+                    bulkTenantSelect.appendChild(option2);
+                });
+                
+                console.log("Dropdowns populated with " + response.data.tenants.length + " tenants");
+            } else {
+                console.error("Failed to load tenants:", response);
+            }
+        } catch (error) {
+            console.error("Error loading tenants:", error);
+        }
+    }
+    
+    // Toggle between single payment and bulk view
+    function updatePaymentType() {
+        if (paymentBulkRadio.checked) {
+            singlePaymentForm.style.display = 'none';
+            bulkViewForm.style.display = 'block';
+            console.log("Payment type: View All Tenants");
+        } else {
+            singlePaymentForm.style.display = 'block';
+            bulkViewForm.style.display = 'none';
+            console.log("Payment type: Record Single Payment");
+        }
+    }
+    
+    // Load tenants first
+    await loadTenants();
+    
+    // Add event listeners for radio buttons
+    paymentSingleRadio.addEventListener('change', updatePaymentType);
+    paymentBulkRadio.addEventListener('change', updatePaymentType);
+    
+    // Handle form submission for single payment
+    if (form) {
+        form.addEventListener("submit", async function (e) {
+            const paymentType = document.querySelector('input[name="payment_type"]:checked').value;
+            
+            // Only process if recording single payment
+            if (paymentType !== 'single') {
+                e.preventDefault();
+                return;
+            }
+            
+            e.preventDefault();
+            
+            const tenantId = document.getElementById("tenant_id").value;
+            const amount = document.getElementById("amount").value;
+            const paymentDate = document.getElementById("payment_date").value;
+            const paymentMonth = document.getElementById("payment_month").value;
+            const paymentMethod = document.getElementById("payment_method").value;
+            const status = document.getElementById("status").value;
+            const note = document.getElementById("note").value;
+            
+            // Validation
+            if (!tenantId || !amount || !paymentDate || !paymentMonth || !paymentMethod || !status) {
+                alert("Please fill in all required fields");
+                return;
+            }
+            
+            const paymentData = {
+                tenant_id: parseInt(tenantId),
+                amount: parseFloat(amount),
+                payment_date: paymentDate,
+                payment_month: paymentMonth,
+                payment_method: paymentMethod,
+                status: status,
+                note: note
+            };
+            
+            console.log("Recording payment:", paymentData);
+            
+            try {
+                const result = await api.recordPayment(paymentData);
+                console.log("Record payment response:", result);
+                
+                if (result && result.success) {
+                    alert("✅ Payment recorded successfully!");
+                    form.reset();
+                } else {
+                    const errorMsg = (result && result.message) ? result.message : 'Failed to record payment';
+                    alert("❌ Error: " + errorMsg);
+                    console.error("Record payment failed:", result);
+                }
+            } catch (error) {
+                alert("❌ Network error: " + error.message);
+                console.error("Record payment error:", error);
+            }
+        });
+    }
+});
+
+// Function to view all payments
+function viewPayments() {
+    const tenantId = document.getElementById("bulk_tenant_id").value;
+    const month = document.getElementById("bulk_month").value;
+    const status = document.getElementById("bulk_status").value;
+    
+    let query = "Viewing payments";
+    if (tenantId) query += " for Tenant ID: " + tenantId;
+    if (month) query += " in Month: " + month;
+    if (status) query += " with Status: " + status;
+    
+    console.log(query);
+    alert("🔍 " + query + "\n\n(This would load a table of matching payments)");
+}
+</script>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        #message { margin: 20px 0; padding: 10px; border-radius: 4px; }
+        input { display: block; margin: 10px 0; padding: 8px; width: 300px; }
+        button { padding: 10px 20px; background: blue; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Login Test Page</h1>
+    <form id="testForm">
+        <input type="email" id="email" placeholder="Email" value="fighterhirmi123@gmail.com" required>
+        <input type="password" id="password" placeholder="Password" value="Pass@123" required>
+        <button type="submit">Test Login</button>
+        <div id="message"></div>
+    </form>
+
+    <script src="backend/api.js"></script>
+    <script>
+        document.getElementById("testForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const msg = document.getElementById("message");
+            
+            msg.innerHTML = "Sending request...";
+            
+            try {
+                console.log("Calling api.login with:", email, password);
+                const result = await api.login(email, password);
+                console.log("Result:", result);
+                
+                msg.innerHTML = JSON.stringify(result, null, 2);
+            } catch (err) {
+                msg.innerHTML = "Error: " + err.message;
+                console.error("Error:", err);
+            }
+        });
+    </script>
+</body>
+</html>

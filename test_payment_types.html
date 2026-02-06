@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Recording Types Test | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .demo-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+        .demo-section h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        .option-group {
+            margin: 10px 0;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="radio"] {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        select, input[type="month"], input[type="date"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-container {
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+        .form-container.show {
+            display: block;
+        }
+        .info-box {
+            padding: 10px;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .success-box {
+            padding: 10px;
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #155724;
+        }
+        button {
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: #0066cc;
+            color: white;
+        }
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💳 Payment Recording Types Demo</h1>
+    
+    <div class="demo-section">
+        <h3>How Payment Recording Works</h3>
+        
+        <div class="option-group">
+            <label>
+                <input type="radio" name="demo_payment_type" value="single" checked id="demo_single">
+                <strong>💳 Record Payment for Specific Tenant</strong>
+            </label>
+            <p style="margin: 5px 0 0 26px; color: #666; font-size: 14px;">
+                Record a single rent payment for ONE tenant<br>
+                Fill in payment details: amount, date, method, status
+            </p>
+        </div>
+        
+        <div class="option-group">
+            <label>
+                <input type="radio" name="demo_payment_type" value="bulk" id="demo_bulk">
+                <strong>📊 View All Tenant Payments (Read-Only)</strong>
+            </label>
+            <p style="margin: 5px 0 0 26px; color: #666; font-size: 14px;">
+                View payment records for ALL tenants<br>
+                Filter by tenant, month, and payment status
+            </p>
+        </div>
+        
+        <!-- Single Payment Form Demo -->
+        <div id="demo_single_form" class="form-container show">
+            <h4>Record Payment Details</h4>
+            <label for="demo_tenant">Select Tenant:</label>
+            <select id="demo_tenant">
+                <option value="">-- Choose a Tenant --</option>
+                <option value="1">John Doe (john@example.com)</option>
+                <option value="2">Jane Smith (jane@example.com)</option>
+                <option value="3">Bob Wilson (bob@example.com)</option>
+            </select>
+            
+            <label for="demo_amount">Payment Amount:</label>
+            <input type="number" id="demo_amount" placeholder="e.g., 5000" step="0.01">
+            
+            <label for="demo_date">Payment Date:</label>
+            <input type="date" id="demo_date">
+            
+            <label for="demo_month">Payment Month:</label>
+            <input type="month" id="demo_month">
+            
+            <label for="demo_method">Payment Method:</label>
+            <select id="demo_method">
+                <option value="">-- Select Method --</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Cheque">Cheque</option>
+            </select>
+            
+            <label for="demo_status">Payment Status:</label>
+            <select id="demo_status">
+                <option value="">-- Select Status --</option>
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Pending">Pending</option>
+            </select>
+            
+            <button onclick="recordPaymentDemo()">💾 Save Payment</button>
+        </div>
+        
+        <!-- Bulk View Form Demo -->
+        <div id="demo_bulk_form" class="form-container">
+            <h4>Filter Payments</h4>
+            <label for="demo_bulk_tenant">Tenant Name (Optional):</label>
+            <select id="demo_bulk_tenant">
+                <option value="">-- All Tenants --</option>
+                <option value="1">John Doe (john@example.com)</option>
+                <option value="2">Jane Smith (jane@example.com)</option>
+                <option value="3">Bob Wilson (bob@example.com)</option>
+            </select>
+            
+            <label for="demo_bulk_month">Month (Optional):</label>
+            <input type="month" id="demo_bulk_month">
+            
+            <label for="demo_bulk_status">Payment Status (Optional):</label>
+            <select id="demo_bulk_status">
+                <option value="">-- All Status --</option>
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Pending">Pending</option>
+            </select>
+            
+            <button onclick="viewPaymentsDemo()">📋 View Payments</button>
+        </div>
+        
+        <!-- Info Box -->
+        <div id="demo_info" class="info-box">
+            ℹ️ Selected: <strong>Record Payment for Specific Tenant</strong> - Fill in payment details
+        </div>
+        
+        <!-- Result -->
+        <div id="demo_result"></div>
+    </div>
+    
+    <!-- Comparison Table -->
+    <div class="demo-section">
+        <h3>📊 Feature Comparison</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>💳 Single Payment</th>
+                    <th>📊 View Payments</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Purpose</strong></td>
+                    <td>Record a new payment</td>
+                    <td>View existing payments</td>
+                </tr>
+                <tr>
+                    <td><strong>Tenant Selection</strong></td>
+                    <td>Required (dropdown)</td>
+                    <td>Optional (filter)</td>
+                </tr>
+                <tr>
+                    <td><strong>Payment Details</strong></td>
+                    <td>Amount, Date, Method, Status</td>
+                    <td>View only (read-only)</td>
+                </tr>
+                <tr>
+                    <td><strong>Month Filter</strong></td>
+                    <td>Required (which month)</td>
+                    <td>Optional (filter results)</td>
+                </tr>
+                <tr>
+                    <td><strong>Status Filter</strong></td>
+                    <td>Required (set payment status)</td>
+                    <td>Optional (filter results)</td>
+                </tr>
+                <tr>
+                    <td><strong>Action</strong></td>
+                    <td>Submit to save payment</td>
+                    <td>View payment table/report</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Usage Examples -->
+    <div class="demo-section">
+        <h3>📋 Usage Examples</h3>
+        
+        <h4>✅ Example 1: Record John's February Payment</h4>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li>Select: "Record Payment for Specific Tenant"</li>
+            <li>Choose Tenant: John Doe</li>
+            <li>Amount: 5000</li>
+            <li>Date: 2026-02-06</li>
+            <li>Month: 2026-02</li>
+            <li>Method: Cash</li>
+            <li>Status: Paid</li>
+            <li>Click: Save Payment</li>
+        </ul>
+        
+        <h4>✅ Example 2: View All Paid Payments</h4>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li>Select: "View All Tenant Payments"</li>
+            <li>Tenant: Leave blank (show all)</li>
+            <li>Month: Leave blank (all months)</li>
+            <li>Status: Paid</li>
+            <li>Click: View Payments</li>
+            <li>Result: Table of all completed payments</li>
+        </ul>
+        
+        <h4>✅ Example 3: View Jane's Pending Payments</h4>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li>Select: "View All Tenant Payments"</li>
+            <li>Tenant: Jane Smith</li>
+            <li>Month: Leave blank</li>
+            <li>Status: Pending</li>
+            <li>Click: View Payments</li>
+            <li>Result: Jane's unpaid rent payments</li>
+        </ul>
+    </div>
+    
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const demoSingle = document.getElementById('demo_single');
+    const demoBulk = document.getElementById('demo_bulk');
+    const demoSingleForm = document.getElementById('demo_single_form');
+    const demoBulkForm = document.getElementById('demo_bulk_form');
+    const demoInfo = document.getElementById('demo_info');
+    
+    // Update UI when selection changes
+    function updateDisplay() {
+        if (demoBulk.checked) {
+            demoSingleForm.classList.remove('show');
+            demoBulkForm.classList.add('show');
+            demoInfo.innerHTML = '✅ <strong>View All Tenant Payments</strong> - Filter by tenant, month, or status';
+        } else {
+            demoSingleForm.classList.add('show');
+            demoBulkForm.classList.remove('show');
+            demoInfo.innerHTML = 'ℹ️ Selected: <strong>Record Payment for Specific Tenant</strong> - Fill in payment details';
+        }
+    }
+    
+    demoSingle.addEventListener('change', updateDisplay);
+    demoBulk.addEventListener('change', updateDisplay);
+});
+
+function recordPaymentDemo() {
+    const resultDiv = document.getElementById('demo_result');
+    const tenant = document.getElementById('demo_tenant').value;
+    const amount = document.getElementById('demo_amount').value;
+    const date = document.getElementById('demo_date').value;
+    const month = document.getElementById('demo_month').value;
+    const method = document.getElementById('demo_method').value;
+    const status = document.getElementById('demo_status').value;
+    
+    if (!tenant || !amount || !date || !month || !method || !status) {
+        resultDiv.innerHTML = '<div style="padding: 10px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">❌ Error: Please fill in all required fields</div>';
+        return;
+    }
+    
+    const tenantName = document.getElementById('demo_tenant').options[document.getElementById('demo_tenant').selectedIndex].text;
+    
+    let summary = '<div class="success-box">✅ Payment Recorded Successfully!<br><br>';
+    summary += '<strong>Tenant:</strong> ' + tenantName + '<br>';
+    summary += '<strong>Amount:</strong> ' + amount + '<br>';
+    summary += '<strong>Payment Date:</strong> ' + date + '<br>';
+    summary += '<strong>Month:</strong> ' + month + '<br>';
+    summary += '<strong>Method:</strong> ' + method + '<br>';
+    summary += '<strong>Status:</strong> ' + status + '<br>';
+    summary += '</div>';
+    
+    resultDiv.innerHTML = summary;
+}
+
+function viewPaymentsDemo() {
+    const resultDiv = document.getElementById('demo_result');
+    const tenant = document.getElementById('demo_bulk_tenant').value;
+    const month = document.getElementById('demo_bulk_month').value;
+    const status = document.getElementById('demo_bulk_status').value;
+    
+    let query = 'Viewing payments';
+    if (tenant) query += ' for: ' + document.getElementById('demo_bulk_tenant').options[document.getElementById('demo_bulk_tenant').selectedIndex].text;
+    if (month) query += ' | Month: ' + month;
+    if (status) query += ' | Status: ' + status;
+    
+    let summary = '<div class="success-box">🔍 Payment Report Generated<br><br>';
+    summary += '<strong>Filters Applied:</strong><br>';
+    summary += '<strong>Tenant:</strong> ' + (tenant ? document.getElementById('demo_bulk_tenant').options[document.getElementById('demo_bulk_tenant').selectedIndex].text : 'All Tenants') + '<br>';
+    summary += '<strong>Month:</strong> ' + (month || 'All Months') + '<br>';
+    summary += '<strong>Status:</strong> ' + (status || 'All Status') + '<br><br>';
+    summary += '<em>Payment table would be displayed here</em><br>';
+    summary += '</div>';
+    
+    resultDiv.innerHTML = summary;
+}
+</script>
+
+</body>
+</html>

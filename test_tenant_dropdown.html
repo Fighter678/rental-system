@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenant Dropdown Test | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        .console {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #333;
+        }
+        .log-success { color: green; }
+        .log-error { color: red; }
+        .log-info { color: blue; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tenant Dropdown Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Load Tenants via API</h3>
+        <button onclick="testLoadTenants()">Test getTenants API</button>
+        <div id="console1" class="console"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Populate Dropdown</h3>
+        <label>Select Tenant:</label>
+        <select id="testSelect">
+            <option value="">-- Loading Tenants --</option>
+        </select>
+        <button onclick="testPopulateDropdown()">Populate Dropdown</button>
+        <div id="console2" class="console"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: Get Selected Tenant</h3>
+        <button onclick="testGetSelected()">Get Selected Tenant</button>
+        <div id="console3" class="console"></div>
+    </div>
+</div>
+
+<script src="backend/api.js"></script>
+<script>
+function log(elementId, message, type = 'info') {
+    const console = document.getElementById(elementId);
+    const timestamp = new Date().toLocaleTimeString();
+    const className = type === 'success' ? 'log-success' : type === 'error' ? 'log-error' : 'log-info';
+    console.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+    console.scrollTop = console.scrollHeight;
+}
+
+async function testLoadTenants() {
+    const console1 = document.getElementById('console1');
+    console1.innerHTML = '';
+    log('console1', 'Calling api.getTenants()...', 'info');
+    
+    try {
+        const response = await api.getTenants();
+        log('console1', 'Response received: ' + JSON.stringify(response).substring(0, 100) + '...', 'info');
+        
+        if (response.success) {
+            const count = response.data.tenants ? response.data.tenants.length : 0;
+            log('console1', `✓ Success! Found ${count} tenants`, 'success');
+            
+            if (response.data.tenants && response.data.tenants.length > 0) {
+                response.data.tenants.forEach((tenant, index) => {
+                    log('console1', `  ${index + 1}. ${tenant.full_name} (ID: ${tenant.id}, Email: ${tenant.email})`, 'info');
+                });
+            }
+        } else {
+            log('console1', `✗ API Error: ${response.message}`, 'error');
+        }
+    } catch (error) {
+        log('console1', `✗ Error: ${error.message}`, 'error');
+    }
+}
+
+async function testPopulateDropdown() {
+    const console2 = document.getElementById('console2');
+    console2.innerHTML = '';
+    const select = document.getElementById('testSelect');
+    
+    log('console2', 'Loading tenants and populating dropdown...', 'info');
+    
+    try {
+        const response = await api.getTenants();
+        
+        if (response.success && response.data.tenants) {
+            log('console2', `Found ${response.data.tenants.length} tenants`, 'info');
+            
+            // Clear existing options except the first one
+            select.innerHTML = '<option value="">-- Select Tenant --</option>';
+            
+            response.data.tenants.forEach(tenant => {
+                const option = document.createElement("option");
+                option.value = tenant.id;
+                option.textContent = tenant.full_name + " - " + tenant.email;
+                select.appendChild(option);
+                log('console2', `✓ Added: ${tenant.full_name}`, 'success');
+            });
+            
+            log('console2', `✓ Dropdown populated with ${response.data.tenants.length} options`, 'success');
+        } else {
+            log('console2', `✗ Failed to load tenants: ${response.message}`, 'error');
+        }
+    } catch (error) {
+        log('console2', `✗ Error: ${error.message}`, 'error');
+    }
+}
+
+function testGetSelected() {
+    const console3 = document.getElementById('console3');
+    console3.innerHTML = '';
+    const select = document.getElementById('testSelect');
+    
+    const selectedId = select.value;
+    const selectedText = select.options[select.selectedIndex].text;
+    
+    if (!selectedId) {
+        log('console3', '✗ No tenant selected', 'error');
+    } else {
+        log('console3', `✓ Selected Tenant:`, 'success');
+        log('console3', `  ID: ${selectedId}`, 'info');
+        log('console3', `  Name: ${selectedText}`, 'info');
+    }
+}
+
+// Auto-populate dropdown on page load
+document.addEventListener('DOMContentLoaded', function() {
+    testPopulateDropdown();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Tenant | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="add_tenant.html" class="active">Add Tenant</a></li>
+                <li><a href="payment.html">Record Payment</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Add New Tenant</h1>
+        </header>
+
+        <section class="form-section">
+
+            <form action="#" method="POST">
+
+                <!-- Property Selection -->
+                <div class="form-group">
+                    <label for="property_id">Property</label>
+                    <select id="property_id" name="property_id" required>
+                        <option value="">Select Property</option>
+                    </select>
+                </div>
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <!-- Monthly Rent -->
+                <div class="form-group">
+                    <label for="monthly_rent">Monthly Rent Amount</label>
+                    <input type="number" id="monthly_rent" name="monthly_rent" step="0.01" required>
+                </div>
+
+                <!-- Move-in Date (Lease Start Date) -->
+                <div class="form-group">
+                    <label for="lease_start_date">Move-in Date (Lease Start)</label>
+                    <input type="date" id="lease_start_date" name="lease_start_date" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">Save Tenant</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="backend/api.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const form = document.querySelector("form");
+    const propertySelect = document.getElementById("property_id");
+    
+    // Load properties on page load
+    try {
+        const properties = await api.getProperties();
+        if (properties.success && properties.data.properties) {
+            properties.data.properties.forEach(prop => {
+                const option = document.createElement("option");
+                option.value = prop.id;
+                option.textContent = prop.property_name;
+                propertySelect.appendChild(option);
+            });
+        }
+    } catch (error) {
+        console.error("Failed to load properties:", error);
+    }
+    
+    if (form) {
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            
+            const property_id = document.getElementById("property_id").value.trim();
+            const full_name = document.getElementById("full_name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const monthly_rent = document.getElementById("monthly_rent").value.trim();
+            const lease_start_date = document.getElementById("lease_start_date").value;
+            
+            // Validation
+            if (!property_id || !full_name || !email || !phone || !monthly_rent || !lease_start_date) {
+                alert("Please fill in all required fields");
+                return;
+            }
+            
+            // Prepare data matching the API's expected field names
+            const tenantData = {
+                property_id: parseInt(property_id),
+                full_name: full_name,
+                email: email,
+                phone: phone,
+                monthly_rent: parseFloat(monthly_rent),
+                lease_start_date: lease_start_date
+            };
+            
+            console.log("Submitting tenant data:", tenantData);
+            
+            try {
+                const result = await api.addTenant(tenantData);
+                console.log("Add tenant response:", result);
+                
+                if (result && result.success) {
+                    alert("Tenant added successfully!");
+                    form.reset();
+                    // Optionally redirect to dashboard or tenant list
+                    // window.location.href = 'dashboard.html';
+                } else {
+                    const errorMsg = (result && result.message) ? result.message : 'Failed to add tenant';
+                    alert("Error: " + errorMsg);
+                    console.error("Add tenant failed:", result);
+                }
+            } catch (error) {
+                alert("Network error: " + error.message);
+                console.error("Add tenant error:", error);
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

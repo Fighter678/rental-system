@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenant Dashboard | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="user_dashboard.css">
+</head>
+<body>
+
+<div class="user-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="user-sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="user_dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="user_payments.html">My Payments</a></li>
+                <li><a href="user_profile.html">Profile</a></li>
+                <li><a href="user_login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="user-main-content">
+
+        <!-- TOPBAR -->
+        <header class="user-topbar">
+            <h1 id="welcomeMessage">Welcome, Tenant!</h1>
+            <p>Keep track of your rent and payments easily!</p>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="user-summary-cards">
+
+            <div class="card">
+                <h3>House / Room</h3>
+                <p id="propertyDisplay">[Loading...]</p>
+            </div>
+
+            <div class="card green">
+                <h3>Monthly Rent</h3>
+                <p id="rentDisplay">$[Loading...]</p>
+            </div>
+
+            <div class="card orange">
+                <h3>Next Payment Due</h3>
+                <p id="dueDisplay">[Loading...]</p>
+            </div>
+
+            <div class="card red">
+                <h3>Pending Payments</h3>
+                <p id="pendingDisplay">$[Loading...]</p>
+            </div>
+
+        </section>
+
+        <!-- PAYMENT HISTORY -->
+        <section class="user-table-section">
+            <h2>Payment History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Backend will load real data -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- REMINDERS / MOTIVATION -->
+        <section class="user-reminders">
+            <div class="alert alert-info">
+                📌 Remember: Paying on time keeps your account in good standing and avoids late fees.
+            </div>
+            <div class="alert alert-success">
+                🎉 Tip: Set a monthly reminder to manage your rent easily!
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="backend/api.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    // Get user info from localStorage
+    const userId = localStorage.getItem('user_id');
+    const sessionToken = localStorage.getItem('session_token');
+    const userType = localStorage.getItem('user_type');
+    
+    console.log('User ID:', userId, 'User Type:', userType);
+    
+    // Update welcome message
+    if (userId && sessionToken && userType === 'tenant') {
+        try {
+            // Fetch user profile
+            const profileResponse = await api.getProfile(userId);
+            console.log('Profile response:', profileResponse);
+            
+            if (profileResponse.success && profileResponse.data.user) {
+                const user = profileResponse.data.user;
+                
+                // Update welcome message with actual name
+                document.getElementById('welcomeMessage').textContent = 'Welcome, ' + user.full_name + '!';
+                
+                // Update other cards if tenant info available
+                if (user.property_id) {
+                    document.getElementById('propertyDisplay').textContent = 'Property #' + user.property_id;
+                }
+                
+                if (user.monthly_rent) {
+                    document.getElementById('rentDisplay').textContent = '$' + parseFloat(user.monthly_rent).toFixed(2);
+                }
+            } else {
+                console.error('Failed to load profile:', profileResponse);
+                document.getElementById('welcomeMessage').textContent = 'Welcome, Tenant!';
+            }
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            document.getElementById('welcomeMessage').textContent = 'Welcome, Tenant!';
+        }
+    } else {
+        console.warn('User not logged in - redirecting to login');
+        // Redirect to login if not authenticated
+        document.getElementById('welcomeMessage').textContent = 'Welcome, Tenant!';
+    }
+});
+</script>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Reports | Rental System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Rental System</h2>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="add_tenant.html">Add Tenant</a></li>
+                <li><a href="payment.html">Record Payment</a></li>
+                <li><a href="reports.html" class="active">Reports</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Payment Reports</h1>
+        </header>
+
+        <!-- FILTER SECTION -->
+        <section class="form-section">
+
+            <form action="#" method="GET">
+
+                <!-- Report Type Selection -->
+                <div class="form-group">
+                    <label><strong>Report Type</strong></label>
+                    <div style="margin: 10px 0;">
+                        <label style="display: flex; align-items: center; margin: 8px 0; cursor: pointer;">
+                            <input type="radio" name="report_type" value="all" checked id="report_all" style="margin-right: 8px;">
+                            <span>📊 All Tenants Report (Summary of all tenants)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; margin: 8px 0; cursor: pointer;">
+                            <input type="radio" name="report_type" value="single" id="report_single" style="margin-right: 8px;">
+                            <span>👤 Single Tenant Report (Specific tenant details)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Single Tenant Selection (hidden by default) -->
+                <div class="form-group" id="tenant_selector" style="display: none;">
+                    <label>Select Tenant Name</label>
+                    <select id="tenant_id" name="tenant_id">
+                        <option value="">-- Choose a Tenant --</option>
+                        <!-- Tenants will load from database -->
+                    </select>
+                </div>
+
+                <!-- Month Selection -->
+                <div class="form-group">
+                    <label>Select Month (Optional)</label>
+                    <input type="month" id="payment_month" name="payment_month">
+                </div>
+
+                <!-- Status Filter -->
+                <div class="form-group">
+                    <label>Payment Status (Optional)</label>
+                    <select id="status" name="status">
+                        <option value="">All Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Partial">Partial</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- REPORT TABLE -->
+        <section class="table-section">
+
+            <h2>Report Results</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant Name</th>
+                        <th>House No</th>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Data will come from database -->
+                </tbody>
+
+            </table>
+
+            <!-- TOTAL SECTION -->
+            <div style="margin-top:15px;">
+                <strong>Total Amount Collected: </strong> --
+            </div>
+
+            <!-- PRINT BUTTON -->
+            <div style="margin-top:15px;">
+                <button onclick="window.print()" class="btn btn-secondary">
+                    Print Report
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="backend/api.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const tenantSelect = document.getElementById('tenant_id');
+    const tenantSelector = document.getElementById('tenant_selector');
+    const reportAllRadio = document.getElementById('report_all');
+    const reportSingleRadio = document.getElementById('report_single');
+    const form = document.querySelector("form");
+    
+    // Load tenants on page load
+    async function loadTenants() {
+        try {
+            console.log("Loading tenants for report filter...");
+            const response = await api.getTenants();
+            
+            if (response.success && response.data.tenants) {
+                console.log("Tenants loaded:", response.data.tenants);
+                
+                // Clear existing options
+                tenantSelect.innerHTML = '<option value="">-- Choose a Tenant --</option>';
+                
+                // Add each tenant
+                response.data.tenants.forEach(tenant => {
+                    const option = document.createElement("option");
+                    option.value = tenant.id;
+                    option.textContent = tenant.full_name + " (" + tenant.email + ")";
+                    tenantSelect.appendChild(option);
+                });
+                
+                console.log("Dropdown populated with " + response.data.tenants.length + " tenants");
+            } else {
+                console.error("Failed to load tenants:", response);
+            }
+        } catch (error) {
+            console.error("Error loading tenants:", error);
+        }
+    }
+    
+    // Toggle tenant selector based on report type
+    function updateReportType() {
+        if (reportSingleRadio.checked) {
+            tenantSelector.style.display = 'block';
+            tenantSelect.required = true;
+            console.log("Report type: Single Tenant - Showing tenant selector");
+        } else {
+            tenantSelector.style.display = 'none';
+            tenantSelect.required = false;
+            tenantSelect.value = '';
+            console.log("Report type: All Tenants - Hiding tenant selector");
+        }
+    }
+    
+    // Load tenants first
+    await loadTenants();
+    
+    // Add event listeners for radio buttons
+    reportAllRadio.addEventListener('change', updateReportType);
+    reportSingleRadio.addEventListener('change', updateReportType);
+    
+    // Handle form submission
+    if (form) {
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            
+            const reportType = document.querySelector('input[name="report_type"]:checked').value;
+            const tenantId = tenantSelect.value;
+            const paymentMonth = document.getElementById('payment_month').value;
+            const status = document.getElementById('status').value;
+            
+            // Validation
+            if (reportType === 'single' && !tenantId) {
+                alert("Please select a tenant for single tenant report");
+                return;
+            }
+            
+            console.log("Generating report - Type:", reportType, "Tenant:", tenantId, "Month:", paymentMonth, "Status:", status);
+            
+            // Build query string
+            let queryString = "?";
+            queryString += "report_type=" + reportType + "&";
+            
+            if (tenantId) {
+                queryString += "tenant_id=" + encodeURIComponent(tenantId) + "&";
+            }
+            
+            if (paymentMonth) {
+                queryString += "month=" + encodeURIComponent(paymentMonth) + "&";
+            }
+            
+            if (status) {
+                queryString += "status=" + encodeURIComponent(status) + "&";
+            }
+            
+            // Remove trailing &
+            queryString = queryString.replace(/&$/, "");
+            
+            console.log("Report query string:", queryString);
+            alert("Report generated!\n\nQuery: " + queryString);
+        });
+    }
+});
+</script>

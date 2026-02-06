@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Fetch</title>
+</head>
+<body>
+<h1>API Fetch Test</h1>
+<div id="output" style="white-space: pre-wrap; font-family: monospace; background: #f0f0f0; padding: 10px; border-radius: 5px;"></div>
+
+<script>
+async function testFetch() {
+    const output = document.getElementById('output');
+    const testUrl = './backend/api/auth.php?action=login';
+    
+    output.innerHTML = `Testing fetch from: ${window.location.href}\n`;
+    output.innerHTML += `Fetching: ${testUrl}\n`;
+    output.innerHTML += `Resolved URL: ${new URL(testUrl, window.location.href).href}\n`;
+    output.innerHTML += `---\n`;
+    
+    try {
+        const response = await fetch(testUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: 'fighterhirmi123@gmail.com',
+                password: 'Password@123'
+            })
+        });
+        
+        output.innerHTML += `Response Status: ${response.status} ${response.statusText}\n`;
+        output.innerHTML += `Response Headers:\n`;
+        for (let [key, value] of response.headers.entries()) {
+            output.innerHTML += `  ${key}: ${value}\n`;
+        }
+        
+        const text = await response.text();
+        output.innerHTML += `\nRaw Response (first 500 chars):\n${text.substring(0, 500)}\n`;
+        
+        try {
+            const json = JSON.parse(text);
+            output.innerHTML += `\nJSON Parsed Successfully!\n`;
+            output.innerHTML += `Success: ${json.success}\n`;
+            output.innerHTML += `Message: ${json.message}\n`;
+        } catch (parseError) {
+            output.innerHTML += `\nJSON Parse Error: ${parseError.message}\n`;
+        }
+    } catch (error) {
+        output.innerHTML += `\nFetch Error: ${error.message}\n`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', testFetch);
+</script>
+</body>
+</html>
